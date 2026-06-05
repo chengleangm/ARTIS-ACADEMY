@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f7f4ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f4ef;
+  color: #111827;
+  font-family: "Google Sans", "Product Sans", "Inter", "Roboto", Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.container-pad {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #d8a03a 0%, #f2d58b 100%);
+}
+
+.dark-noise {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(216, 160, 58, 0.12), transparent 28%),
+    linear-gradient(135deg, #071016 0%, #0e1a22 100%);
+}
+
+.button-glow {
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(216, 160, 58, 0.28);
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
