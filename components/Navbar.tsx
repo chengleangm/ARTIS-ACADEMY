@@ -82,6 +82,7 @@ function detectBrightBackground() {
   const header = document.querySelector("header") as HTMLElement | null;
   const previousPointerEvents = header?.style.pointerEvents ?? "";
   const previousVisibility = header?.style.visibility ?? "";
+  const previousDisplay = header?.style.display ?? "";
 
   let brightVotes = 0;
   let darkVotes = 0;
@@ -89,6 +90,7 @@ function detectBrightBackground() {
   if (header) {
     header.style.pointerEvents = "none";
     header.style.visibility = "hidden";
+    header.style.display = "none";
   }
 
   try {
@@ -110,6 +112,7 @@ function detectBrightBackground() {
     if (header) {
       header.style.pointerEvents = previousPointerEvents;
       header.style.visibility = previousVisibility;
+      header.style.display = previousDisplay;
     }
   }
 
@@ -129,25 +132,37 @@ export default function Navbar() {
     };
 
     updateContrast();
+    const raf = window.requestAnimationFrame(updateContrast);
+    const timer = window.setTimeout(updateContrast, 350);
     window.addEventListener("scroll", updateContrast, { passive: true });
     window.addEventListener("resize", updateContrast);
 
     return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
       window.removeEventListener("scroll", updateContrast);
       window.removeEventListener("resize", updateContrast);
     };
   }, [pathname]);
 
   const headerTone = brightBackground
-    ? "border-slate-900/10 bg-white/88 text-academy-dark"
-    : "border-white/10 bg-academy-dark/88 text-white";
+    ? "text-academy-dark"
+    : "text-white";
+  const headerStyle = {
+    backgroundColor: brightBackground ? "rgba(255, 255, 255, 0.92)" : "rgba(7, 16, 22, 0.92)",
+    borderColor: brightBackground ? "rgba(15, 23, 42, 0.1)" : "rgba(255, 255, 255, 0.1)",
+    color: brightBackground ? "#111827" : "#ffffff"
+  };
   const inactiveLinkTone = brightBackground ? "text-academy-text/78" : "text-white/78";
   const subtleBorderTone = brightBackground ? "border-slate-900/15" : "border-white/20";
   const subtleButtonTone = brightBackground ? "text-academy-text/88" : "text-white/88";
   const mobileButtonTone = brightBackground ? "border-slate-900/15 text-academy-dark" : "border-white/15 text-white";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${headerTone}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${headerTone}`}
+      style={headerStyle}
+    >
       <div className="mx-auto flex h-20 w-[min(1540px,calc(100%-32px))] items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <span className="whitespace-nowrap text-lg font-black tracking-wide">ARTIS ACADEMY</span>

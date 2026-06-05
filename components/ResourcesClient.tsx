@@ -5,6 +5,7 @@ import { ArrowRight, Bookmark, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 function levenshteinDistance(a: string, b: string) {
   const rows = a.length + 1;
@@ -59,6 +60,31 @@ function matchesSearch(text: string, query: string) {
 export default function ResourcesClient() {
   const [query, setQuery] = useState("");
   const router = useRouter();
+  const { language } = useLanguage();
+  const copy = {
+    fr: {
+      placeholder: "Rechercher un guide, un financement, une strategie...",
+      clear: "Effacer la recherche",
+      helper: "Appuyez sur Entree pour ouvrir le premier resultat. La recherche filtre par titre, categorie et description.",
+      resultCount: (count: number) => `${count} resultats`,
+      recentGuides: "Guides recents",
+      readGuide: "Lire le guide",
+      readArticle: "Lire l'article",
+      noResults: "Aucun guide trouve",
+      noResultsHint: "Essayez avec un autre mot-cle comme CPF, audience ou portfolio."
+    },
+    en: {
+      placeholder: "Search for a guide, funding, a strategy...",
+      clear: "Clear search",
+      helper: "Press Enter to open the first result. Search filters by title, category and description.",
+      resultCount: (count: number) => `${count} results`,
+      recentGuides: "Recent guides",
+      readGuide: "Read guide",
+      readArticle: "Read article",
+      noResults: "No guide found",
+      noResultsHint: "Try another keyword like CPF, audience or portfolio."
+    }
+  }[language];
   const articles = resourceArticles.filter((article) => article.slug !== featuredResource.slug);
   const normalizedQuery = query.trim().toLowerCase();
   const filteredArticles = useMemo(() => {
@@ -112,7 +138,7 @@ export default function ResourcesClient() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     className="min-w-0 flex-1 bg-transparent text-sm font-bold text-academy-text outline-none placeholder:text-slate-500"
-                    placeholder="Rechercher un guide, un financement, une strategie..."
+                    placeholder={copy.placeholder}
                     type="text"
                     aria-autocomplete="list"
                     aria-expanded={showSuggestions}
@@ -122,7 +148,7 @@ export default function ResourcesClient() {
                       type="button"
                       onClick={() => setQuery("")}
                       className="grid h-7 w-7 place-items-center rounded text-slate-400 hover:bg-slate-100 hover:text-academy-text"
-                      aria-label="Effacer la recherche"
+                      aria-label={copy.clear}
                     >
                       <X size={16} />
                     </button>
@@ -155,7 +181,7 @@ export default function ResourcesClient() {
                 ) : null}
               </div>
               <p className="mt-2 text-xs font-semibold text-slate-500">
-                Press Enter to open the first result. Search filters by title, category and description.
+                {copy.helper}
               </p>
             </div>
           </div>
@@ -209,7 +235,7 @@ export default function ResourcesClient() {
               href={`/ressources/${featuredResource.slug}`}
               className="mt-8 inline-flex items-center gap-2 text-sm font-black text-academy-gold"
             >
-              Lire le guide <ArrowRight size={16} />
+              {copy.readGuide} <ArrowRight size={16} />
             </Link>
           </article>
         </div>
@@ -223,7 +249,7 @@ export default function ResourcesClient() {
                 Articles
               </p>
               <h2 className="mt-3 text-4xl font-black text-academy-text">
-                {query ? `${filteredArticles.length} resultats` : "Guides recents"}
+                {query ? copy.resultCount(filteredArticles.length) : copy.recentGuides}
               </h2>
             </div>
             <p className="max-w-md leading-7 text-slate-600">
@@ -251,15 +277,15 @@ export default function ResourcesClient() {
                   <h3 className="mt-4 text-xl font-black leading-tight text-academy-text">{title}</h3>
                   <p className="mt-3 leading-7 text-slate-600">{text}</p>
                   <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-black text-academy-gold">
-                    Lire l'article <ArrowRight size={16} />
+                    {copy.readArticle} <ArrowRight size={16} />
                   </span>
                 </Link>
               ))}
             </div>
           ) : (
             <div className="rounded border border-slate-200 bg-academy-light p-8 text-center">
-              <p className="text-xl font-black text-academy-text">Aucun guide trouve</p>
-              <p className="mt-2 text-slate-600">Essayez avec un autre mot-cle comme CPF, audience ou portfolio.</p>
+              <p className="text-xl font-black text-academy-text">{copy.noResults}</p>
+              <p className="mt-2 text-slate-600">{copy.noResultsHint}</p>
             </div>
           )}
         </div>
