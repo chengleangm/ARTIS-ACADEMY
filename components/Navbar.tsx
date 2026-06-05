@@ -221,7 +221,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/10 bg-academy-dark 2xl:hidden"
+            className="overflow-hidden border-t border-white/10 bg-academy-dark text-white 2xl:hidden"
           >
             <div className="container-pad flex flex-col gap-1 py-4">
               {navLinks.map((link) => (
@@ -229,7 +229,9 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded px-2 py-3 text-sm font-bold text-white/82 hover:bg-white/5 hover:text-academy-gold"
+                  className={`rounded px-2 py-3 text-sm font-bold transition hover:bg-white/5 hover:text-academy-gold ${
+                    pathname === link.href ? "text-academy-gold" : "text-white/80"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -247,7 +249,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="rounded border border-white/15 px-4 py-3 text-center text-sm font-bold"
+                  className="rounded border border-white/15 px-4 py-3 text-center text-sm font-bold text-white transition hover:border-academy-gold hover:text-academy-gold"
                 >
                   Se connecter
                 </Link>
